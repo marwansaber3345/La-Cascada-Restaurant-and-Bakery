@@ -1,2 +1,8 @@
+<<<<<<< HEAD
 "__pycache__/" 
 "*.pyc" 
+=======
+**/__pycache__/*
+.env
+.shipit
+>>>>>>> 8fc5d712452543a5f314d2f5dcf6c14fda0c44e6

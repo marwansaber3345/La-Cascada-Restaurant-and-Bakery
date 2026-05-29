@@ -1,3 +1,7 @@
+<<<<<<< HEAD
 Flask
 Flask-SQLAlchemy
 requests
+=======
+Flask==3.1.2
+>>>>>>> 8fc5d712452543a5f314d2f5dcf6c14fda0c44e6

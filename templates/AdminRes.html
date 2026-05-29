@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Admin - Reservations</title>
@@ -29,7 +30,7 @@
         }
 
         td {
-            padding:  16px;
+            padding: 16px;
             border-bottom: 1px solid rgb(198, 168, 0);
         }
 
@@ -42,8 +43,23 @@
             color: #999;
             padding: 20px;
         }
+
+        .log_out {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #c79f00;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .log_out:hover {
+            background: #a67c00;
+        }
     </style>
 </head>
+
 <body>
 
     <h1>All Reservations</h1>
@@ -76,14 +92,15 @@
         </tbody>
     </table>
     {% else %}
-        <p class="no-data">No reservations yet.</p>
+    <p class="no-data">No reservations yet.</p>
     {% endif %}
 
-
-<script>
-    alert("Welcome to the admin panel! Here you can view all reservations");
-</script>
+    <a href="{{ url_for('logout') }}" class="log_out">Logout</a>
+    <script>
+        alert("Welcome to the admin panel! Here you can view all reservations");
+    </script>
 
 
 </body>
+
 </html>
