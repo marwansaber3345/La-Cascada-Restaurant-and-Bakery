@@ -8,13 +8,13 @@
    Change id when you want dismissed users to see it again.
    ═══════════════════════════════════════════════════════════ */
 const LC_ANNOUNCEMENT = {
-    active:   true,
-    id:       'ramadan-2025-v1',          // Change to re-show for users who dismissed
-    text_en:  '🌙  Ramadan Special Menu Available — Iftar & Suhoor',
-    text_ar:  '🌙  قائمة رمضان الخاصة متاحة الآن — إفطار وسحور',
-    link:     '/menu',
-    link_en:  'View Menu',
-    link_ar:  'عرض القائمة'
+    active: true,
+    id: 'ramadan-2025-v1',          // Change to re-show for users who dismissed
+    text_en: '🌙  Ramadan Special Menu Available — Iftar & Suhoor',
+    text_ar: '🌙  قائمة رمضان الخاصة متاحة الآن — إفطار وسحور',
+    link: '/menu',
+    link_en: 'View Menu',
+    link_ar: 'عرض القائمة'
 };
 
 /* ───────────────────────────────────────────────────────────
@@ -27,17 +27,17 @@ const LC_ADMIN_PATH = '/lc-portal-hrg';
    WHATSAPP CONFIG
    ─────────────────────────────────────────────────────────── */
 const LC_WHATSAPP = {
-    number:  '201554089639',
+    number: '201554089639',
     text_en: 'Hello, I would like to enquire about La Cascada.',
     text_ar: 'مرحباً، أود الاستفسار عن لا كاسكادا.'
 };
 
 /* ───────────────────────────────────────────────────────────
-   OPENING HOURS (24-h minutes from midnight)
+   OPENING HOURS — open daily 7:00 AM – 2:00 AM (next day)
    ─────────────────────────────────────────────────────────── */
 const LC_HOURS = {
-    lunch:  { open: 12 * 60,       close: 14 * 60 + 30 },  // 12:00–14:30
-    dinner: { open: 19 * 60,       close: 23 * 60      }   // 19:00–23:00
+    open: 7 * 60,   // 07:00
+    close: 26 * 60     // 02:00 next day (24:00 + 02:00)
 };
 
 (function () {
@@ -223,46 +223,46 @@ const LC_HOURS = {
     /* ══ 2. CUSTOM CURSOR ══════════════════════════════════ */
     function initCursor() {
         if (!window.matchMedia('(pointer:fine)').matches) return;
-        const dot  = document.createElement('div');
+        const dot = document.createElement('div');
         const ring = document.createElement('div');
-        dot.className  = 'lc-cursor-dot';
+        dot.className = 'lc-cursor-dot';
         ring.className = 'lc-cursor-ring';
         document.body.appendChild(dot);
         document.body.appendChild(ring);
         document.body.style.cursor = 'none';
         document.querySelectorAll('a,button,[data-cursor]').forEach(el => el.style.cursor = 'none');
 
-        let mx=-100,my=-100,rx=-100,ry=-100;
+        let mx = -100, my = -100, rx = -100, ry = -100;
         document.addEventListener('mousemove', e => {
-            mx=e.clientX; my=e.clientY;
-            dot.style.left=mx-4+'px'; dot.style.top=my-4+'px';
+            mx = e.clientX; my = e.clientY;
+            dot.style.left = mx - 4 + 'px'; dot.style.top = my - 4 + 'px';
         });
-        (function lerp(){
-            rx+=(mx-rx)*.14; ry+=(my-ry)*.14;
-            ring.style.left=rx-14+'px'; ring.style.top=ry-14+'px';
+        (function lerp() {
+            rx += (mx - rx) * .14; ry += (my - ry) * .14;
+            ring.style.left = rx - 14 + 'px'; ring.style.top = ry - 14 + 'px';
             requestAnimationFrame(lerp);
         })();
-        document.querySelectorAll('a,button,.item,.mv-card,.feature-card,.testimonial-card').forEach(el=>{
-            el.addEventListener('mouseenter',()=>ring.classList.add('lc-cursor-expand'));
-            el.addEventListener('mouseleave',()=>ring.classList.remove('lc-cursor-expand'));
+        document.querySelectorAll('a,button,.item,.mv-card,.feature-card,.testimonial-card').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('lc-cursor-expand'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('lc-cursor-expand'));
         });
-        document.addEventListener('mouseleave',()=>{ dot.style.opacity='0'; ring.style.opacity='0'; });
-        document.addEventListener('mouseenter',()=>{ dot.style.opacity='1'; ring.style.opacity='1'; });
+        document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; ring.style.opacity = '0'; });
+        document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; ring.style.opacity = '1'; });
     }
 
     /* ══ 3. MAGNETIC BUTTONS ══════════════════════════════ */
     function initMagnetic() {
         document.querySelectorAll('.magnetic').forEach(btn => {
             btn.addEventListener('mousemove', e => {
-                const r=btn.getBoundingClientRect();
-                const x=(e.clientX-r.left-r.width/2)*.28;
-                const y=(e.clientY-r.top-r.height/2)*.36;
-                btn.style.transform=`translate(${x}px,${y}px)`;
-                btn.style.transition='transform .1s ease';
+                const r = btn.getBoundingClientRect();
+                const x = (e.clientX - r.left - r.width / 2) * .28;
+                const y = (e.clientY - r.top - r.height / 2) * .36;
+                btn.style.transform = `translate(${x}px,${y}px)`;
+                btn.style.transition = 'transform .1s ease';
             });
             btn.addEventListener('mouseleave', () => {
-                btn.style.transform='';
-                btn.style.transition='transform .6s cubic-bezier(.23,1,.32,1)';
+                btn.style.transform = '';
+                btn.style.transition = 'transform .6s cubic-bezier(.23,1,.32,1)';
             });
         });
     }
@@ -293,14 +293,14 @@ const LC_HOURS = {
 
     /* ══ 6. WHATSAPP FLOATING BUTTON ═══════════════════════ */
     function initWhatsApp() {
-        const lang   = document.documentElement.lang || 'en';
-        const text   = encodeURIComponent(lang === 'ar' ? LC_WHATSAPP.text_ar : LC_WHATSAPP.text_en);
-        const href   = `https://wa.me/${LC_WHATSAPP.number}?text=${text}`;
-        const btn    = document.createElement('a');
-        btn.id       = 'lc-wa';
-        btn.href     = href;
-        btn.target   = '_blank';
-        btn.rel      = 'noopener noreferrer';
+        const lang = document.documentElement.lang || 'en';
+        const text = encodeURIComponent(lang === 'ar' ? LC_WHATSAPP.text_ar : LC_WHATSAPP.text_en);
+        const href = `https://wa.me/${LC_WHATSAPP.number}?text=${text}`;
+        const btn = document.createElement('a');
+        btn.id = 'lc-wa';
+        btn.href = href;
+        btn.target = '_blank';
+        btn.rel = 'noopener noreferrer';
         btn.setAttribute('aria-label', 'Contact on WhatsApp');
         btn.innerHTML = `
             <div class="lc-wa-pulse"></div>
@@ -330,24 +330,24 @@ const LC_HOURS = {
             langBtn.parentNode.insertBefore(badge, langBtn.nextSibling);
         }
 
-        function pad(n) { return String(n).padStart(2,'0'); }
+        function pad(n) { return String(n).padStart(2, '0'); }
 
         function update() {
-            const now  = new Date();
+            const now = new Date();
             const mins = now.getHours() * 60 + now.getMinutes();
             const lang = document.documentElement.lang || 'en';
             const isAr = lang === 'ar';
-            const { lunch, dinner } = LC_HOURS;
+            const closeMin = LC_HOURS.close % (24 * 60); // 02:00 → 120
 
-            let open = false, sub = '';
-            if      (mins >= lunch.open  && mins < lunch.close)  { open=true;  sub = isAr?`يغلق 14:30`:`Closes 14:30`; }
-            else if (mins >= dinner.open && mins < dinner.close) { open=true;  sub = isAr?`يغلق 23:00`:`Closes 23:00`; }
-            else if (mins < lunch.open)  { sub = isAr?`يفتح 12:00`:`Opens 12:00`; }
-            else if (mins < dinner.open) { sub = isAr?`يفتح 19:00`:`Opens 19:00`; }
-            else                         { sub = isAr?`يفتح غداً 12:00`:`Opens 12:00 tomorrow`; }
+            // Window wraps past midnight: open if after opening time OR before closing time
+            const isOpen = mins >= LC_HOURS.open || mins < closeMin;
 
-            const label = open ? (isAr?'مفتوح':'Open') : (isAr?'مغلق':'Closed');
-            badge.className = open ? 'open' : 'closed';
+            const sub = isOpen
+                ? (isAr ? 'يغلق 02:00' : 'Closes 2 AM')
+                : (isAr ? 'يفتح 07:00' : 'Opens 7 AM');
+            const label = isOpen ? (isAr ? 'مفتوح' : 'Open') : (isAr ? 'مغلق' : 'Closed');
+
+            badge.className = isOpen ? 'open' : 'closed';
             badge.innerHTML = `<span class="lc-status-dot"></span>${label}<span class="lc-status-sub">&nbsp;· ${sub}</span>`;
         }
 
@@ -355,7 +355,7 @@ const LC_HOURS = {
         setInterval(update, 60000);
 
         // Re-run on language change
-        new MutationObserver(update).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+        new MutationObserver(update).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     }
 
     /* ══ 8. ANNOUNCEMENT BANNER ════════════════════════════ */
@@ -363,10 +363,10 @@ const LC_HOURS = {
         if (!LC_ANNOUNCEMENT.active) return;
         if (localStorage.getItem('lc-ann-' + LC_ANNOUNCEMENT.id)) return;
 
-        const lang  = document.documentElement.lang || 'en';
-        const isAr  = lang === 'ar';
-        const text  = isAr ? LC_ANNOUNCEMENT.text_ar : LC_ANNOUNCEMENT.text_en;
-        const lText = isAr ? LC_ANNOUNCEMENT.link_ar  : LC_ANNOUNCEMENT.link_en;
+        const lang = document.documentElement.lang || 'en';
+        const isAr = lang === 'ar';
+        const text = isAr ? LC_ANNOUNCEMENT.text_ar : LC_ANNOUNCEMENT.text_en;
+        const lText = isAr ? LC_ANNOUNCEMENT.link_ar : LC_ANNOUNCEMENT.link_en;
 
         const bar = document.createElement('div');
         bar.className = 'lc-announce-bar';
@@ -392,7 +392,7 @@ const LC_HOURS = {
     function initAdminEasterEgg() {
         const logo = document.querySelector('.logo, .logo-text');
         if (!logo) return;
-        let clicks=0, timer;
+        let clicks = 0, timer;
         logo.style.userSelect = 'none';
         logo.addEventListener('click', () => {
             clicks++;
@@ -450,13 +450,13 @@ const LC_HOURS = {
     function initRipple() {
         document.querySelectorAll('.ripple').forEach(btn => {
             btn.addEventListener('click', e => {
-                const r=btn.getBoundingClientRect();
-                const el=document.createElement('span');
-                const size=Math.max(r.width,r.height)*2;
-                el.className='lc-ripple-wave';
-                el.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px;`;
+                const r = btn.getBoundingClientRect();
+                const el = document.createElement('span');
+                const size = Math.max(r.width, r.height) * 2;
+                el.className = 'lc-ripple-wave';
+                el.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - r.left - size / 2}px;top:${e.clientY - r.top - size / 2}px;`;
                 btn.appendChild(el);
-                el.addEventListener('animationend',()=>el.remove());
+                el.addEventListener('animationend', () => el.remove());
             });
         });
     }
@@ -470,12 +470,12 @@ const LC_HOURS = {
         const obs = new IntersectionObserver(entries => {
             entries.forEach(en => {
                 if (en.isIntersecting) {
-                    const el=en.target, delay=el.dataset.delay||0;
-                    setTimeout(()=>el.classList.add('lc-reveal'), delay);
+                    const el = en.target, delay = el.dataset.delay || 0;
+                    setTimeout(() => el.classList.add('lc-reveal'), delay);
                     obs.unobserve(el);
                 }
             });
-        }, { threshold:.1, rootMargin:'0px 0px -40px 0px' });
+        }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.lc-hidden').forEach(el => obs.observe(el));
     }
 
