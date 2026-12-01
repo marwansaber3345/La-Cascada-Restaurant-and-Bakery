@@ -1,39 +1,31 @@
-<<<<<<< HEAD
-# WEP-Project
-a Luxury restaurant  
-=======
-# Flask Hello World + Wasmer
+# La Cascada Restaurant and Bakery
 
-This example shows how to deploy a minimal **Flask** application to **Wasmer Edge**.
+Website and table-booking project for **La Cascada**, a restaurant and bakery in Hurghada, Egypt.
 
-## Demo
+## About
 
-https://wasmer-python-flask-server-worker.wasmer.app/
+A front-end website for the restaurant: menu, information about the place, and a reservation flow so guests can book a table online.
 
-## How it Works
+## Tech
 
-`src/main.py` defines the application:
+- HTML
+- CSS
+- JavaScript
 
-* `app = Flask(__name__)` creates the WSGI app Wasmer will import (`src.main:app`).
-* `@app.route("/")` responds with a simple string (“Hello, from Flask in Wasmer Edge 🚀”).
-* The `__main__` block runs the built-in server on host `0.0.0.0` and port `8000` for local testing.
+## Run locally
 
-Because the project has no external dependencies beyond Flask itself, it is ideal for learning the deployment flow.
-
-## Running Locally
+No build step. Clone the repo and open `index.html` in a browser.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python src/main.py
+git clone https://github.com/marwansaber3345/La-Cascada-Restaurant-and-Bakery.git
+cd La-Cascada-Restaurant-and-Bakery
 ```
 
-Visit `http://127.0.0.1:8000/` to view the greeting.
+## Related
 
-## Deploying to Wasmer (Overview)
+- Documentation: https://github.com/marwansaber3345/La-Cascada-Documentation
 
-1. Install dependencies during your build (`pip install -r requirements.txt`).
-2. Expose the app as `src.main:app` in your Wasmer configuration (e.g., via `wasmer.toml`) and run `gunicorn` or the Flask dev server (`python -m flask --app src.main run --host 0.0.0.0 --port $PORT`).
-3. Deploy and access `https://<your-subdomain>.wasmer.app/`.
->>>>>>> 8fc5d712452543a5f314d2f5dcf6c14fda0c44e6
+## Author
+
+Marwan Saber, Computer Science and AI student, Hurghada University.
+[GitHub](https://github.com/marwansaber3345) | [LinkedIn](https://www.linkedin.com/in/marwan-saber-a6a093406)
